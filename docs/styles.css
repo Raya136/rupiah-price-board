@@ -1,0 +1,169 @@
+:root {
+  --cream: #faf6ee;
+  --ink: #2b2620;
+  --muted: #6f6557;
+  --accent: #e8b33c;
+  --accent-dark: #9a7414;
+  --card: #ffffff;
+  --line: #e7ddcb;
+  --up: #1e7a46;
+  --down: #b3372c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.55;
+}
+
+.hero {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 56px 20px 8px;
+  text-align: center;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 12px;
+  color: var(--accent-dark);
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(36px, 6vw, 56px);
+  margin: 0 0 12px;
+  font-weight: 600;
+}
+
+.lede { font-size: 18px; color: var(--muted); max-width: 620px; margin: 0 auto; }
+.mode-line { font-size: 13px; color: var(--accent-dark); font-weight: 600; margin-top: 16px; }
+
+main { max-width: 880px; margin: 0 auto; padding: 12px 20px 40px; }
+
+section { margin-top: 44px; }
+
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  margin: 0 0 6px;
+}
+
+h3 { font-size: 18px; margin: 28px 0 4px; }
+
+.section-note { color: var(--muted); margin: 0 0 16px; max-width: 680px; }
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.coin-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.coin-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.coin-name { font-weight: 700; font-size: 16px; overflow-wrap: anywhere; }
+.coin-symbol { color: var(--muted); text-transform: uppercase; font-size: 12px; font-weight: 700; }
+.coin-price { font-size: 24px; font-weight: 700; margin-top: 8px; }
+.coin-change { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.coin-change .up { color: var(--up); font-weight: 700; }
+.coin-change .down { color: var(--down); font-weight: 700; }
+.sparkline { margin-top: 10px; display: block; }
+
+.attribution { font-size: 13px; color: var(--muted); margin-top: 14px; }
+.attribution a, footer a { color: var(--accent-dark); }
+
+.calc-card, .mint-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+label { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+
+select, input[type="text"] {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fffdf8;
+  color: var(--ink);
+}
+
+.calc-row { display: flex; gap: 12px; align-items: end; margin-top: 16px; }
+.calc-field { flex: 1; }
+.calc-equals { font-size: 22px; font-weight: 700; color: var(--accent-dark); padding-bottom: 10px; }
+
+.calc-summary { font-size: 17px; margin: 18px 0 6px; }
+.equivalents { margin: 6px 0; padding-left: 20px; color: var(--muted); }
+.illustration-note { font-size: 13px; color: var(--muted); margin-top: 14px; }
+
+.mint-row { display: flex; gap: 10px; }
+.mint-row input { flex: 1; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; }
+
+button {
+  background: var(--accent);
+  border: none;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #3a2c05;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+button:hover { background: #f0c154; }
+
+.linklike {
+  background: none;
+  padding: 0;
+  color: var(--accent-dark);
+  text-decoration: underline;
+  font-size: inherit;
+  font-weight: 600;
+}
+
+.mint-example { font-size: 14px; color: var(--muted); }
+
+.token-result {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+.token-name { font-size: 20px; font-weight: 700; overflow-wrap: anywhere; }
+.token-price-idr { font-size: 26px; font-weight: 700; margin-top: 4px; }
+.token-detail { color: var(--muted); font-size: 14px; margin-top: 4px; overflow-wrap: anywhere; }
+.formula { font-size: 13px; color: var(--muted); background: var(--cream); border-radius: 8px; padding: 10px 12px; margin-top: 12px; }
+.error { color: var(--down); font-weight: 600; margin-top: 14px; }
+
+footer {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  color: var(--muted);
+  font-size: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.disclaimer { color: var(--ink); }
+
+@media (max-width: 560px) {
+  .calc-row, .mint-row { flex-direction: column; align-items: stretch; }
+  .calc-equals { text-align: center; padding: 0; }
+}
