@@ -11,6 +11,7 @@ const path = require('node:path');
 
 const { isValidMint } = require('./lib/validate');
 const { minimizeBoard, minimizeToken } = require('./lib/minimize');
+const { fetchMintOnChain, createRateLimiter, DEFAULT_RPC_URL } = require('./lib/solana');
 
 const ROOT = __dirname;
 const PUBLIC_DIR = path.join(ROOT, 'public');
@@ -23,6 +24,10 @@ const API_BASE =
   API_PLAN === 'demo'
     ? 'https://api.coingecko.com/api/v3'
     : 'https://pro-api.coingecko.com/api/v3';
+// Read-only Solana RPC for the on-chain mint check (live mode only;
+// replay mode serves the recorded RPC responses from fixtures).
+const SOLANA_RPC_URL = process.env.SOLANA_RPC_URL || DEFAULT_RPC_URL;
+const rpcLimiter = createRateLimiter();
 
 const STATIC_FILES = {
   '/': ['index.html', 'text/html; charset=utf-8'],
@@ -84,13 +89,24 @@ async function liveToken(mint) {
     cgFetch('/onchain/networks/solana/tokens/' + encodeURIComponent(mint)),
     cgFetch('/simple/price?ids=solana&vs_currencies=idr,usd'),
   ]);
-  return minimizeToken({
+  const token = minimizeToken({
     mint,
     tokenRaw,
     solSimpleRaw,
     recordedAt: new Date().toISOString(),
     mode: 'live',
   });
+  // Direct read-only Solana RPC check (supply, decimals, mint confirmation).
+  // If the RPC read fails, the price result still stands and the failure is
+  // reported honestly instead of hiding the whole lookup.
+  try {
+    token.onchain = await rpcLimiter.run(mint, () =>
+      fetchMintOnChain(mint, { rpcUrl: SOLANA_RPC_URL, mode: 'live' })
+    );
+  } catch (err) {
+    token.onchain_error = err.message;
+  }
+  return token;
 }
 
 async function handleBoard(res) {

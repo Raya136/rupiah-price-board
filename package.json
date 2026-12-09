@@ -9,7 +9,7 @@
   "scripts": {
     "start": "node server.js",
     "start:live": "MODE=live node server.js",
-    "test": "node --test test/unit.test.js test/server.test.js test/demo.test.js"
+    "test": "node --test test/unit.test.js test/server.test.js test/demo.test.js test/solana.test.js"
   },
   "version": "1.0.0"
 }

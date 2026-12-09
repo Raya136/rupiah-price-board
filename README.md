@@ -28,8 +28,10 @@ and everyday comparisons. It never recommends buying or selling anything.
    **illustration constants** (Rp20.000 / Rp15.000 / Rp10.000), labeled as
    illustrations everywhere they appear — they are not live shop prices.
 3. **Check a Solana token** — paste a Solana mint address and see the token's
-   name, symbol, and price in Rupiah. This only looks up public data; it never
-   connects a wallet. CoinGecko's onchain endpoint reports USD only, so the IDR
+   name, symbol, and price in Rupiah, plus an **on-chain check read directly
+   from Solana**: whether the account really is an SPL token mint, its total
+   supply, and its decimals. This only reads public data; it never connects
+   a wallet. CoinGecko's onchain endpoint reports USD only, so the IDR
    value is derived and the formula is shown on screen:
    `IDR value = USD price × IDR-per-USD rate` (SOL IDR/USD ratio at fetch time).
 
@@ -51,8 +53,9 @@ Then open http://127.0.0.1:4173/ in your browser.
 `npm start` runs in **replay mode**: it serves recorded, minimized CoinGecko
 responses from `fixtures/` (recorded 2026-12-09), so the demo works offline
 with no key. The token check in replay mode contains two recorded examples
-(Wrapped SOL and USDC); other mints return an honest message explaining that
-live mode is needed.
+(Wrapped SOL and USDC) including their recorded on-chain mint data (supply,
+decimals, mint confirmation, read from Solana RPC at recording time); other
+mints return an honest message explaining that live mode is needed.
 
 ## Static demo (no server, no API key)
 
@@ -79,12 +82,17 @@ COINGECKO_API_KEY=your-key-here npm run start:live
 
 - `COINGECKO_API_PLAN=pro` (default) uses `pro-api.coingecko.com`;
   set `COINGECKO_API_PLAN=demo` for a free Demo key on `api.coingecko.com`.
+- `SOLANA_RPC_URL` sets the Solana RPC endpoint for the read-only on-chain
+  mint check (default `https://api.mainnet-beta.solana.com`, the public
+  endpoint — no key needed, but shared and rate-limited; set your own
+  endpoint if you hit its limits).
 - `PORT` changes the port (default 4173). The server binds `127.0.0.1` only.
 
 To re-record the replay fixtures with fresh data:
 
 ```bash
 COINGECKO_API_KEY=your-key-here node scripts/record-fixtures.mjs
+node scripts/record-rpc-fixtures.mjs   # refreshes on-chain mint data only
 ```
 
 Maintainer checks (privacy scan needs the operator terms file outside the repo,
@@ -113,14 +121,27 @@ Every data section carries a linked "Powered by CoinGecko API" attribution.
 
 - The ecosystem board is CoinGecko's `solana-ecosystem` category.
 - The token check resolves any Solana mint address through CoinGecko's onchain
-  Solana endpoint — meaningful Solana integration with **no wallet connection,
-  no signing, no transactions**.
+  Solana endpoint for name/symbol/price.
+- The token check also reads the mint **directly from Solana** via public
+  JSON-RPC (read-only): `getAccountInfo` (jsonParsed) confirms the account
+  is an SPL token mint (Token or Token-2022 program) and reports its
+  decimals; `getTokenSupply` reports total supply. The UI shows the endpoint
+  host, slot, and read/record time next to the result. Mint addresses are
+  validated (base58, 32–44 chars) before any request; calls have an 8-second
+  timeout, repeat lookups are cached for 30 seconds, and upstream calls are
+  spaced to stay polite to the shared public endpoint. If the RPC read
+  fails (rate limit, timeout, non-mint account), the page says so honestly
+  and still shows the CoinGecko price. **No wallet connection, no signing,
+  no transactions** — these are public reads anyone can make.
+- In replay mode and the static demo, the on-chain section shows the
+  recorded RPC responses for the two example mints (minimized to supply,
+  decimals, program, slot, and read time; raw payloads are not stored).
 
 ## Safety choices
 
 - All API strings are rendered with `textContent` only; there is no
   `innerHTML` anywhere in the frontend (asserted by tests, including a
-  DOM-level test with a malicious token name).
+  DOM-level test with a malicious token name and hostile RPC fields).
 - Mint addresses are validated (base58, 32–44 chars) before any API path is
   formed; amounts are parsed strictly; static file serving is an allowlist.
 - No external fonts, CDNs, or trackers; system fonts only. Server binds
@@ -144,14 +165,21 @@ Every data section carries a linked "Powered by CoinGecko API" attribution.
   rely on the peg check to be excluded.
 - The `solana-ecosystem` category id is assumed stable based on testing
   during the hackathon.
+- The on-chain mint check uses the public Solana RPC endpoint by default,
+  which is shared and rate-limited; under load it may refuse requests (the
+  page reports this honestly). Supply/decimals describe how many tokens
+  exist, not what they are worth, and a real mint account does not mean a
+  token is safe or legitimate — anyone can create a mint.
 - English UI only; an Indonesian-language version is future work.
 
 ## Built with AI tools
 
 This project was built with AI tools; reviewed and owned by the entry owner.
-All figures shown by the app trace to CoinGecko API responses (recorded
-fixtures in replay mode, live calls in live mode).
+All price figures shown by the app trace to CoinGecko API responses (recorded
+fixtures in replay mode, live calls in live mode); on-chain mint figures
+trace to Solana RPC reads (recorded responses in replay mode).
 
 ## License
 
 MIT — see `LICENSE`. Price data: [Powered by CoinGecko API](https://www.coingecko.com/en/api).
+On-chain mint data: public Solana RPC (read-only).
