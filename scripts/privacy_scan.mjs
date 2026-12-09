@@ -4,21 +4,28 @@
 // file path and hit count are reported. Exits non-zero when: the terms
 // file is missing/unreadable, or any term is found anywhere in the repo.
 //
-// Usage: node scripts/privacy_scan.mjs
-// Terms file path: $PRIVACY_TERMS_FILE or ~/workspace/privacy_terms.txt
+// Usage: PRIVACY_TERMS_FILE=/path/to/terms.txt node scripts/privacy_scan.mjs
+// The terms file path must be given explicitly via $PRIVACY_TERMS_FILE;
+// there is no default, so the scan can never silently use the wrong file.
 
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
-import { homedir } from 'node:os';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
-const termsPath =
-  process.env.PRIVACY_TERMS_FILE || join(homedir(), 'workspace', 'privacy_terms.txt');
+const termsPath = process.env.PRIVACY_TERMS_FILE;
+
+if (!termsPath) {
+  console.error(
+    'privacy_scan: FAIL-CLOSED — PRIVACY_TERMS_FILE is not set, refusing to pass. ' +
+      'Set it to the operator terms file outside the repo.'
+  );
+  process.exit(1);
+}
 
 if (!existsSync(termsPath)) {
   console.error('privacy_scan: FAIL-CLOSED — terms file not found, refusing to pass.');
-  process.exit(2);
+  process.exit(1);
 }
 
 let terms;
@@ -29,12 +36,12 @@ try {
     .filter((line) => line.length > 0 && !line.startsWith('#'));
 } catch {
   console.error('privacy_scan: FAIL-CLOSED — terms file unreadable, refusing to pass.');
-  process.exit(2);
+  process.exit(1);
 }
 
 if (terms.length === 0) {
   console.error('privacy_scan: FAIL-CLOSED — terms file is empty, refusing to pass.');
-  process.exit(2);
+  process.exit(1);
 }
 
 const SKIP_DIRS = new Set(['.git', 'node_modules']);
