@@ -62,8 +62,10 @@
   <section aria-labelledby="mint-heading">
     <h2 id="mint-heading">3. Check a Solana token</h2>
     <p class="section-note">Someone sent you a Solana token address (called a “mint address”)?
-    Paste it here to see the token’s name and price in Rupiah. This only <em>looks up</em>
-    public data — it never connects a wallet and never moves money.</p>
+    Paste it here to see the token’s name and price in Rupiah, plus an on-chain check read
+    directly from Solana: is this account really a token mint, how many tokens exist
+    (total supply), and its decimals. This only <em>reads</em> public data — it never
+    connects a wallet and never moves money.</p>
     <div class="mint-card">
       <label for="mint-input">Solana mint address</label>
       <div class="mint-row">
@@ -75,7 +77,8 @@
         <button id="mint-example" type="button" class="linklike">Wrapped SOL (So111…11112)</button></p>
       <div id="mint-result" aria-live="polite"></div>
     </div>
-    <p class="attribution">Token data: <a href="https://www.coingecko.com/en/api" rel="noopener">Powered by CoinGecko API</a></p>
+    <p class="attribution">Token price: <a href="https://www.coingecko.com/en/api" rel="noopener">Powered by CoinGecko API</a>.
+    On-chain mint data: public Solana RPC (read-only).</p>
   </section>
 </main>
 
