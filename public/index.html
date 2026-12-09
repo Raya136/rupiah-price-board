@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rupiah Price Board — crypto prices in Rupiah, explained simply</title>
+<meta name="description" content="See crypto prices in Indonesian Rupiah, translate amounts into everyday equivalents, and check any Solana token by its mint address. Data from the CoinGecko API. Not financial advice.">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="hero">
+  <p class="eyebrow">For Indonesian beginners</p>
+  <h1>Rupiah Price Board</h1>
+  <p class="lede">Crypto prices in <strong>Rupiah</strong> — the money you actually use.
+  No account, no wallet, no jargon. Just: <em>what does this coin cost in Rp?</em></p>
+  <p class="mode-line" id="mode-line">Loading data…</p>
+</header>
+
+<main>
+  <section aria-labelledby="board-heading">
+    <h2 id="board-heading">1. Prices in Rupiah</h2>
+    <p class="section-note">The biggest coins, priced in IDR. “Since yesterday” is simply how
+    much the price moved in the last 24 hours — a fact, not a prediction.</p>
+    <div id="board-top" class="board" aria-live="polite"></div>
+    <h3>Solana ecosystem coins</h3>
+    <p class="section-note">Coins that live on the Solana network. Stablecoins and wrapped
+    assets are filtered out of this list so you see actual Solana ecosystem coins.</p>
+    <div id="board-solana" class="board" aria-live="polite"></div>
+    <p class="attribution">Data: <a href="https://www.coingecko.com/en/api" rel="noopener">Powered by CoinGecko API</a>
+    <span id="board-time"></span></p>
+  </section>
+
+  <section aria-labelledby="calc-heading">
+    <h2 id="calc-heading">2. “How much is that, really?” calculator</h2>
+    <p class="section-note">Type an amount in Rupiah and see how much coin that is — or the
+    other way around. The everyday comparisons are <strong>illustrations only</strong>,
+    using round example prices, not live shop prices.</p>
+    <div class="calc-card">
+      <label for="calc-coin">Coin</label>
+      <select id="calc-coin"></select>
+      <div class="calc-row">
+        <div class="calc-field">
+          <label for="calc-idr">Rupiah (Rp)</label>
+          <input id="calc-idr" type="text" inputmode="decimal" value="100000" autocomplete="off">
+        </div>
+        <div class="calc-equals" aria-hidden="true">=</div>
+        <div class="calc-field">
+          <label for="calc-coin-amount" id="calc-coin-label">Coin amount</label>
+          <input id="calc-coin-amount" type="text" inputmode="decimal" autocomplete="off">
+        </div>
+      </div>
+      <p id="calc-summary" class="calc-summary" aria-live="polite"></p>
+      <ul id="calc-equivalents" class="equivalents"></ul>
+      <p class="illustration-note">Illustration prices used above: coffee Rp20.000/cup,
+      rice bowl (nasi bungkus) Rp15.000, motorcycle fuel Rp10.000/litre.
+      These are round examples to help you feel the size of an amount — not live prices,
+      and not a suggestion to buy anything.</p>
+    </div>
+    <p class="attribution">Coin prices: <a href="https://www.coingecko.com/en/api" rel="noopener">Powered by CoinGecko API</a></p>
+  </section>
+
+  <section aria-labelledby="mint-heading">
+    <h2 id="mint-heading">3. Check a Solana token</h2>
+    <p class="section-note">Someone sent you a Solana token address (called a “mint address”)?
+    Paste it here to see the token’s name and price in Rupiah. This only <em>looks up</em>
+    public data — it never connects a wallet and never moves money.</p>
+    <div class="mint-card">
+      <label for="mint-input">Solana mint address</label>
+      <div class="mint-row">
+        <input id="mint-input" type="text" spellcheck="false" autocomplete="off"
+               placeholder="e.g. So11111111111111111111111111111111111111112">
+        <button id="mint-button" type="button">Check token</button>
+      </div>
+      <p class="mint-example">Try the recorded example:
+        <button id="mint-example" type="button" class="linklike">Wrapped SOL (So111…11112)</button></p>
+      <div id="mint-result" aria-live="polite"></div>
+    </div>
+    <p class="attribution">Token data: <a href="https://www.coingecko.com/en/api" rel="noopener">Powered by CoinGecko API</a></p>
+  </section>
+</main>
+
+<footer>
+  <p class="disclaimer"><strong>Not financial advice.</strong> This page only translates public
+  price data into Rupiah and everyday comparisons. It does not recommend buying or selling
+  anything, and it makes no promise about future prices. Crypto prices can fall to zero.</p>
+  <p>Prices <a href="https://www.coingecko.com/en/api" rel="noopener">Powered by CoinGecko API</a>.
+  Built for the Long Tail hackathon (Consumer Apps track).</p>
+</footer>
+
+<script src="/calc.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
