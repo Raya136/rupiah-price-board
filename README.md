@@ -4,6 +4,11 @@ Crypto prices in **Indonesian Rupiah** for people who are just getting curious.
 No account, no wallet, no jargon — just: *what does this coin cost in Rp?*
 
 Built for the **Long Tail hackathon (Consumer Apps track)**, Superteam × CoinGecko.
+Differences from the reference build: the Builder Kit's Consumer Apps recipe
+is a wallet interface (paste or connect a wallet; holdings, PnL, and safety
+badges in USD), while this app takes no wallet at all — it is a beginner
+price board in Indonesian Rupiah with a rupiah calculator and a Solana mint
+check.
 Prices are [Powered by CoinGecko API](https://www.coingecko.com/en/api).
 **Not financial advice** — this app only translates public price data into Rupiah
 and everyday comparisons. It never recommends buying or selling anything.
@@ -33,7 +38,8 @@ and everyday comparisons. It never recommends buying or selling anything.
 
 ## Run it (demo, no API key needed)
 
-Requires Node.js 18 or newer. There are **zero dependencies** — nothing to install.
+Requires Node.js 18 or newer (tested with Node.js v24.x). There are
+**zero dependencies** — nothing to install.
 
 ```bash
 npm test
@@ -81,11 +87,11 @@ To re-record the replay fixtures with fresh data:
 COINGECKO_API_KEY=your-key-here node scripts/record-fixtures.mjs
 ```
 
-Maintainer checks (privacy scan needs the operator terms file outside the repo;
-it fails closed without it):
+Maintainer checks (privacy scan needs the operator terms file outside the repo,
+passed explicitly via `PRIVACY_TERMS_FILE`; it fails closed without it):
 
 ```bash
-node scripts/privacy_scan.mjs
+PRIVACY_TERMS_FILE=/path/to/privacy_terms.txt node scripts/privacy_scan.mjs
 node scripts/secret_scan.mjs
 ```
 
@@ -125,9 +131,9 @@ Every data section carries a linked "Powered by CoinGecko API" attribution.
 ## Limitations (honest)
 
 - Replay fixtures are a snapshot from 2026-12-09; prices will be stale.
-  Live mode exists but was only smoke-tested with a handful of calls —
-  rate-limit behavior under heavy use is untested, and there is no caching,
-  so every live page load costs several API calls.
+  Live mode was only tested with 5 calls — rate-limit behavior under heavy
+  use is untested, and there is no cache, so every live page load costs
+  several API calls.
 - The mint check's IDR value is a derived translation of the USD price using
   the SOL IDR/USD ratio at fetch time, not a Rupiah market price for that token.
 - Everyday equivalents use fixed illustration prices; real coffee/rice/fuel
