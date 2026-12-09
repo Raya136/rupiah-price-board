@@ -150,6 +150,10 @@ button:hover { background: #f0c154; }
 .token-price-idr { font-size: 26px; font-weight: 700; margin-top: 4px; }
 .token-detail { color: var(--muted); font-size: 14px; margin-top: 4px; overflow-wrap: anywhere; }
 .formula { font-size: 13px; color: var(--muted); background: var(--cream); border-radius: 8px; padding: 10px 12px; margin-top: 12px; }
+.onchain-box { background: var(--cream); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 14px; margin-top: 12px; }
+.onchain-title { font-weight: 700; font-size: 15px; }
+.onchain-line { margin: 6px 0 0; font-size: 15px; overflow-wrap: anywhere; }
+.onchain-note { font-size: 13px; color: var(--muted); margin: 8px 0 0; overflow-wrap: anywhere; }
 .error { color: var(--down); font-weight: 600; margin-top: 14px; }
 
 footer {

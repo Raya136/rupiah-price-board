@@ -75,6 +75,56 @@ function buildCoinCard(coin) {
   return card;
 }
 
+function formatSupply(supplyUiString) {
+  if (typeof supplyUiString !== 'string') return '—';
+  const parts = supplyUiString.split('.');
+  const intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return parts.length > 1 ? intPart + ',' + parts[1] : intPart;
+}
+
+// On-chain mint facts read directly from Solana (public RPC, read-only).
+// Every value is inserted with textContent, so even a hostile RPC response
+// renders as inert text.
+function buildOnChainSection(token) {
+  const box = el('div', 'onchain-box');
+  box.appendChild(el('div', 'onchain-title', 'On-chain check — read directly from Solana'));
+  if (token.onchain) {
+    const oc = token.onchain;
+    box.appendChild(
+      el(
+        'p',
+        'onchain-line',
+        '✓ This account is a real SPL token mint on Solana mainnet' +
+          (oc.program === 'spl-token-2022' ? ' (Token-2022 program).' : '.')
+      )
+    );
+    box.appendChild(
+      el(
+        'p',
+        'onchain-line',
+        'Total supply: ' + formatSupply(oc.supply_ui_string) + ' tokens · Decimals: ' + oc.decimals
+      )
+    );
+    box.appendChild(
+      el(
+        'p',
+        'onchain-note',
+        'Supply and decimals are the mint’s own on-chain numbers (they say how many tokens exist, not what they are worth). ' +
+          'Read via ' + (oc.endpoint || 'public Solana RPC') + ' (getAccountInfo + getTokenSupply, read-only — no wallet connected)' +
+          (oc.slot ? ' at slot ' + oc.slot : '') +
+          ', ' + (oc.mode === 'live' ? 'fetched ' : 'recorded ') + oc.recorded_at + '.'
+      )
+    );
+  } else if (token.onchain_error) {
+    box.appendChild(
+      el('p', 'onchain-line', 'The on-chain check could not be completed: ' + token.onchain_error)
+    );
+  } else {
+    return null;
+  }
+  return box;
+}
+
 function buildTokenResult(token) {
   const wrap = el('div', 'token-result');
   const title = (token.name || 'Unknown token') +
@@ -101,6 +151,8 @@ function buildTokenResult(token) {
     token.recorded_at +
     '). It is a translation of the USD price, not a separate Rupiah market price.';
   wrap.appendChild(formula);
+  const onchain = buildOnChainSection(token);
+  if (onchain) wrap.appendChild(onchain);
   return wrap;
 }
 
@@ -314,5 +366,5 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { buildCoinCard, buildTokenResult, buildSparkline, parseUserAmount, lookupDemoToken };
+  module.exports = { buildCoinCard, buildTokenResult, buildOnChainSection, buildSparkline, parseUserAmount, lookupDemoToken, formatSupply };
 }
